@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  PAGE: search.html
+  PURPOSE: Search & A–Z Directory - Provides a styled search input for visual prototyping,
+           plus an instant A–Z alphabetical index bar where clicking letters jumps
+           to grouped contact letter sections using pure HTML anchor links.
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search & Directory | My Contact Book</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body id="top">
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" title="My Contact Book Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <span>My Contact Book</span>
+      </a>
+
+      <a href="./add-contact.html" class="btn btn-primary" title="Add a new contact">
+        <svg viewBox="0 0 24 24">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>+ Add Contact</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Navigation Bar -->
+  <nav class="main-nav-bar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>All Contacts</span>
+      </a>
+      <a href="./favorites.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+          </polygon>
+        </svg>
+        <span>Favorites</span>
+      </a>
+      <a href="./recent.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Recently Added</span>
+      </a>
+      <a href="./search.html" class="nav-link active">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    <section class="page-header">
+      <div class="page-title-wrap">
+        <h1 class="page-title">Search & A–Z Directory</h1>
+        <span class="badge badge-count">12 Indexed</span>
+      </div>
+      <p class="page-description">
+        Quickly locate contacts using the visual search bar or navigate through the alphabetical letter index.
+      </p>
+    </section>
+
+    <!-- Visual Search Input Box -->
+    <!--
+      NOTE / PROTOTYPE COMMENT:
+      The search bar below is for visual & UI layout prototyping only. Real-time typing-based
+      client-side filtering or database search queries require JavaScript or a backend engine.
+      In this pure HTML/CSS prototype, instant jump navigation is provided by the A–Z anchor bar below.
+    -->
+    <section class="search-box-card" aria-label="Search contacts form">
+      <form class="search-form" action="search.html" method="GET" onsubmit="return false;">
+        <div class="search-input-wrap">
+          <svg class="search-icon-inside" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" class="search-input" name="q" id="search-query"
+            placeholder="Search by name, email, phone number, or tag..." aria-label="Search contacts">
+        </div>
+        <button type="submit" class="btn btn-primary" title="Search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search</span>
+        </button>
+      </form>
+      <div class="search-notice">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span><strong>Prototype Note:</strong> Live filtering on keystroke requires JavaScript. Use the A–Z letter jump
+          bar below for instant 1-click navigation.</span>
+      </div>
+    </section>
+
+    <!-- A–Z Letter Jump Bar -->
+    <!-- <nav class="letter-nav-card" id="letter-nav" aria-label="Alphabetical jump index">
+      <div class="letter-nav-label">Jump Directly to Letter:</div>
+      <ul class="letter-nav-list">
+        <li class="letter-nav-item"><a href="#letter-a" title="Jump to A">A</a></li>
+        <li class="letter-nav-item"><a href="#letter-b" title="Jump to B">B</a></li>
+        <li class="letter-nav-item"><a href="#letter-c" title="Jump to C">C</a></li>
+        <li class="letter-nav-item"><a href="#letter-d" title="Jump to D">D</a></li>
+        <li class="letter-nav-item"><a href="#letter-e" title="Jump to E">E</a></li>
+        <li class="letter-nav-item"><a href="#letter-f" title="Jump to F">F</a></li>
+        <li class="letter-nav-item"><a href="#letter-g" title="Jump to G">G</a></li>
+        <li class="letter-nav-item"><a href="#letter-h" title="Jump to H">H</a></li>
+        <li class="letter-nav-item"><a href="#letter-i" title="Jump to I">I</a></li>
+        <li class="letter-nav-item"><a href="#letter-j" title="Jump to J">J</a></li>
+        <li class="letter-nav-item"><a href="#letter-k" title="Jump to K">K</a></li>
+        <li class="letter-nav-item"><a href="#letter-l" title="Jump to L">L</a></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with M">M</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with N">N</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with O">O</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with P">P</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with Q">Q</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with R">R</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with S">S</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with T">T</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with U">U</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with V">V</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with W">W</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with X">X</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with Y">Y</span></li>
+        <li class="letter-nav-item disabled"><span title="No contacts starting with Z">Z</span></li>
+      </ul>
+    </nav> -->
+
+    <!-- Grouped Contacts by Letter Sections -->
+
+
+    <!-- Letter A -->
+    <section class="directory-groups">
+      <!-- <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">A</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header> -->
+
+      <div class="contacts-grid">
+        <!-- <article class="contact-card">
+          <div class="card-top">
+            <div class="avatar-wrapper">
+              <div class="avatar-circle avatar-blue">AW</div>
+              <div class="card-title-group">
+                <h2 class="contact-name">Alexander Wright</h2>
+                <div class="card-badges"><span class="badge badge-work">Work</span></div>
+              </div>
+            </div>
+            <div class="favorite-star" title="Starred Favorite">
+              <svg class="star-icon star-active" viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg>
+            </div>
+          </div>
+          <div class="card-details">
+            <div class="detail-item"><svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg><span class="detail-text">+1 (555) 234-5678</span></div>
+            <div class="detail-item"><svg viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg><span class="detail-text">alexander.wright@company.org</span></div>
+          </div>
+          <div class="card-actions">
+            <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+            <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+            <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+          </div>
+        </article> -->
+      </div>
+    </section>
+
+    <!-- Letter B -->
+    <!-- <section class="letter-section" id="letter-b">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">B</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-teal">BG</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Beatrice Gomez</h2>
+                  <div class="card-badges"><span class="badge badge-friend">Friend</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Starred Favorite">
+                <svg class="star-icon star-active" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 345-6789</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">beatrice.gomez@gmail.com</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter C -->
+    <!-- <section class="letter-section" id="letter-c">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">C</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-purple">CM</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Carlos Mendez</h2>
+                  <div class="card-badges"><span class="badge badge-family">Family</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Starred Favorite">
+                <svg class="star-icon star-active" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 456-7890</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">carlos.mendez@familymail.com</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter D -->
+    <!-- <section class="letter-section" id="letter-d">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">D</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-indigo">DB</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Danielle Brooks</h2>
+                  <div class="card-badges"><span class="badge badge-work">Work</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Not Starred">
+                <svg class="star-icon star-inactive" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 567-8901</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">danielle.brooks@designcraft.io</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter E -->
+    <!-- <section class="letter-section" id="letter-e">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">E</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-amber">EH</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Ethan Hayes</h2>
+                  <div class="card-badges"><span class="badge badge-friend">Friend</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Starred Favorite">
+                <svg class="star-icon star-active" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 678-9012</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">ethan.hayes@soundwave.net</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter F -->
+    <!-- <section class="letter-section" id="letter-f">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">F</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-rose">FG</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Fiona Gallagher</h2>
+                  <div class="card-badges"><span class="badge badge-family">Family</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Starred Favorite">
+                <svg class="star-icon star-active" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 789-0123</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">fiona.gallagher@outlook.com</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter G -->
+    <!-- <section class="letter-section" id="letter-g">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">G</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-emerald">GP</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">George Patel</h2>
+                  <div class="card-badges"><span class="badge badge-work">Work</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Not Starred">
+                <svg class="star-icon star-inactive" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 890-1234</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">george.patel@techpartners.com</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter H -->
+    <!-- <section class="letter-section" id="letter-h">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">H</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-teal">HK</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Hannah Kim</h2>
+                  <div class="card-badges"><span class="badge badge-friend">Friend</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Not Starred">
+                <svg class="star-icon star-inactive" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 901-2345</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">hannah.kim@studioart.org</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter I -->
+    <!-- <section class="letter-section" id="letter-i">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">I</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-slate">IM</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Isaac Morales</h2>
+                  <div class="card-badges"><span class="badge badge-work">Work</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Not Starred">
+                <svg class="star-icon star-inactive" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 012-3456</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">isaac.morales@cloudsystems.net</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter J -->
+    <!-- <section class="letter-section" id="letter-j">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">J</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-purple">JT</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Jessica Taylor</h2>
+                  <div class="card-badges"><span class="badge badge-family">Family</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Starred Favorite">
+                <svg class="star-icon star-active" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 123-4567</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">jessica.taylor@homehaven.com</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter K -->
+    <!-- <section class="letter-section" id="letter-k">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">K</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-blue">KV</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Kevin Vance</h2>
+                  <div class="card-badges"><span class="badge badge-work">Work</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Not Starred">
+                <svg class="star-icon star-inactive" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 234-8901</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">kevin.vance@logisticsflow.com</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+    <!-- Letter L -->
+    <!-- <section class="letter-section" id="letter-l">
+        <header class="letter-header">
+          <div class="letter-header-left">
+            <span class="letter-badge">L</span>
+            <span class="letter-count">1 contact</span>
+          </div>
+          <a href="#letter-nav" class="back-to-top-link">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>Back to letter bar</span>
+          </a>
+        </header>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <div class="card-top">
+              <div class="avatar-wrapper">
+                <div class="avatar-circle avatar-emerald">LC</div>
+                <div class="card-title-group">
+                  <h2 class="contact-name">Laura Chen</h2>
+                  <div class="card-badges"><span class="badge badge-friend">Friend</span></div>
+                </div>
+              </div>
+              <div class="favorite-star" title="Starred Favorite">
+                <svg class="star-icon star-active" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg><span class="detail-text">+1 (555) 345-9012</span></div>
+              <div class="detail-item"><svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg><span class="detail-text">laura.chen@greenleaf.eco</span></div>
+            </div>
+            <div class="card-actions">
+              <a href="contact-details.html" class="btn btn-action-view"><span>View</span></a>
+              <a href="edit-contact.html" class="btn btn-action-edit"><span>Edit</span></a>
+              <a href="delete-contact.html" class="btn btn-action-delete"><span>Delete</span></a>
+            </div>
+          </article>
+        </div>
+      </section> -->
+
+
+    <!-- Final Back to Top floating-friendly button -->
+    <div style="text-align: center; margin: 3rem 0 1rem;">
+      <a href="#top" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+        <span>Back to Top of Page</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2026 My Contact Book. All rights reserved. A clean, simple Digital Contact Management System.</p>
+  </footer>
+
+  <script src="../js/search.js"></script>
+</body>
+
+</html>

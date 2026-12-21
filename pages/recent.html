@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  PAGE: index.html
+  PURPOSE: All Contacts - Main dashboard showing the full contact book, total count,
+           and a responsive grid of sample contacts sorted alphabetically from A to Z.
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Contacts | My Contact Book</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" title="My Contact Book Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <span>My Contact Book</span>
+      </a>
+
+      <a href="./add-contact.html" class="btn btn-primary" title="Add a new contact">
+        <svg viewBox="0 0 24 24">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Contact</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Navigation Bar -->
+  <nav class="main-nav-bar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>All Contacts</span>
+      </a>
+      <a href="./favorites.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+          </polygon>
+        </svg>
+        <span>Favorites</span>
+      </a>
+      <a href="./recent.html" class="nav-link active">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Recently Added</span>
+      </a>
+      <a href="./search.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    <section class="page-header">
+      <div class="page-title-wrap">
+        <h1 class="page-title">All Contacts</h1>
+        <span class="badge badge-count" id="contact-len">12 Contacts</span>
+      </div>
+      <p class="page-description">
+        Manage, browse, and connect with all contacts in your centralized digital diary. Sorted alphabetically.
+      </p>
+    </section>
+
+    <!-- Contacts Responsive Grid -->
+    <section class="contacts-grid" aria-label="Contact cards list">
+
+
+    </section>
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2026 My Contact Book. All rights reserved. A clean, simple Digital Contact Management System.</p>
+  </footer>
+
+  <!-- <script src="./js/add-contact.js"></script> -->
+  <script src="../js/recent.js"></script>
+</body>
+
+</html>

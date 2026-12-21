@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  PAGE: contact-details.html
+  PURPOSE: Contact Details - Full profile view of a single contact with large avatar,
+           interactive tel: and mailto: protocol links, category, notes, date added,
+           and action buttons for editing, deleting, or returning to list.
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alexander Wright - Contact Details | My Contact Book</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" title="My Contact Book Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <span>My Contact Book</span>
+      </a>
+
+      <a href="./add-contact.html" class="btn btn-primary" title="Add a new contact">
+        <svg viewBox="0 0 24 24">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>+ Add Contact</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Navigation Bar -->
+  <nav class="main-nav-bar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>All Contacts</span>
+      </a>
+      <a href="./favorites.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+          </polygon>
+        </svg>
+        <span>Favorites</span>
+      </a>
+      <a href="./recent.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Recently Added</span>
+      </a>
+      <a href="./search.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <article class="details-card">
+      <!-- Profile Banner with Avatar, Name, and Star -->
+      <section class="details-banner">
+        <div class="details-banner-content">
+          <div class="details-avatar avatar-blue" id="name-avatar" aria-label="Avatar initials AW">
+            
+          </div>
+          <div class="details-header-text">
+            <div class="details-name-row">
+              <h1 class="details-name" id="full-name"></h1>
+              <div class="details-star" title="Favorite Contact">
+                <svg class="star-icon star-active" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+            </div>
+            <div class="details-meta-row">
+              <span class="badge badge-work" id="category"></span>
+              <span class="badge badge-new">★ New</span>
+              <!-- <span>• Added on October 28, 2026</span> -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Detailed Fields -->
+      <section class="details-body">
+
+        <!-- Phone Field with clickable tel: protocol link -->
+        <div class="details-field">
+          <span class="details-field-label">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+            Telephone / Mobile
+          </span>
+          <span class="details-field-value">
+            <a href="tel:+15552345678" title="Click to call +1 (555) 234-5678" id="contact">+1 (555) 234-5678</a>
+          </span>
+        </div>
+
+        <!-- Email Field with clickable mailto: protocol link -->
+        <div class="details-field">
+          <span class="details-field-label">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Email Address
+          </span>
+          <span class="details-field-value">
+            <a href="mailto:alexander.wright@company.org"
+              title="Click to compose email to Alexander Wright" id="email"></a>
+          </span>
+        </div>
+
+        <!-- Physical Address -->
+        <!-- <div class="details-field details-field-full">
+          <span class="details-field-label">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Postal / Street Address
+          </span>
+          <span class="details-field-value">
+            742 Evergreen Terrace, Suite 300, Springfield, OR 97477
+          </span>
+        </div> -->
+
+        <!-- Category & Status -->
+        <div class="details-field">
+          <span class="details-field-label">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            Category Group
+          </span>
+          <span class="details-field-value">
+            <span class="badge badge-work" id="category-group"></span>
+          </span>
+        </div>
+
+        <!-- Creation Timestamp -->
+        <div class="details-field">
+          <span class="details-field-label">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Company Name
+          </span>
+          <span class="details-field-value" id="company">
+            <!-- October 28, 2026 -->
+          </span>
+        </div>
+
+        <!-- Notes Area -->
+        <!-- <div class="details-field details-field-full">
+          <span class="details-field-label">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Personal Notes & Memo
+          </span>
+          <p class="details-notes">
+            Met at the 2026 Tech Leadership Summit. Lead project engineer for cloud infrastructure and microservices
+            migration.
+            Prefers contact via email during standard business hours (9:00 AM – 5:00 PM PST).
+            Available for consulting and emergency escalation contact.
+          </p>
+        </div> -->
+
+      </section>
+
+      <!-- Details Page Action Buttons: Edit, Delete, Back to All Contacts -->
+      <footer class="details-actions-bar">
+        <a href="../index.html" class="btn btn-secondary" title="Return to contact directory">
+          <svg viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to All Contacts</span>
+        </a>
+
+        <div class="details-actions-right">
+          <a href="" class="btn btn-accent" title="Edit this contact" id="view-edit">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Edit Contact</span>
+          </a>
+
+          <a href="" class="btn btn-danger" title="Delete this contact" id="view-delete">
+            <svg viewBox="0 0 24 24">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            <span>Delete Contact</span>
+          </a>
+        </div>
+      </footer>
+    </article>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2026 My Contact Book. All rights reserved. A clean, simple Digital Contact Management System.</p>
+  </footer>
+  <script src="../js/contact-detail.js"></script>
+</body>
+
+</html>

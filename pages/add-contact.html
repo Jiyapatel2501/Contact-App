@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  PAGE: add-contact.html
+  PURPOSE: Add Contact Form - Create a new contact entry with HTML5 validation,
+           proper input types, category selection, favorite checkbox, and submission
+           redirecting to success.html.
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Contact | My Contact Book</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" title="My Contact Book Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <span>My Contact Book</span>
+      </a>
+
+      <a href="./add-contact.html" class="btn btn-primary" title="Add a new contact">
+        <svg viewBox="0 0 24 24">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>+ Add Contact</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Navigation Bar -->
+  <nav class="main-nav-bar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>All Contacts</span>
+      </a>
+      <a href="./favorites.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+          </polygon>
+        </svg>
+        <span>Favorites</span>
+      </a>
+      <a href="./recent.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Recently Added</span>
+      </a>
+      <a href="./search.html" class="nav-link">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    <section class="form-card" aria-label="Add Contact Form Section">
+
+      <header class="form-header">
+        <h1 class="page-title">Add New Contact</h1>
+        <p class="page-subtitle">Fill in the contact information below to replace physical diary records.</p>
+      </header>
+
+      <!-- HTML5 Form with Client-side validation -->
+      <form method="GET" class="contact-form" id="form-handle">
+
+        <div class="form-grid">
+
+          <!-- Full Name (Required) -->
+          <div class="form-group">
+            <label for="contact-name" class="form-label">
+              <span>Full Name <span class="required-star" title="Required">*</span></span>
+              <span class="input-hint">First & Last</span>
+            </label>
+            <input type="text" id="contact-name" name="fullName" class="form-control" placeholder="e.g. Jane Doe"
+               autocomplete="name">
+            <p class="d-none" id="name-alert"></p>
+          </div>
+
+          <!-- Phone Number (Required, type="tel") -->
+          <div class="form-group">
+            <label for="contact-phone" class="form-label">
+              <span>Phone Number <span class="required-star" title="Required">*</span></span>
+              <span class="input-hint">Direct line</span>
+            </label>
+            <input type="tel" id="contact-phone" name="phone" class="form-control" placeholder="e.g. +1 (555) 123-4567"
+               autocomplete="tel">
+            <p class="d-none" id="contact-alert"></p>
+          </div>
+
+          <!-- Email Address (type="email") -->
+          <div class="form-group">
+            <label for="contact-email" class="form-label">
+              <span>Email Address <span class="required-star" title="Required">*</span></span>
+              <span class="input-hint">Email Id</span>
+            </label>
+            <input type="text" id="contact-email" name="email" class="form-control"
+              placeholder="e.g. jane.doe@example.com" autocomplete="email">
+            <p class="d-none" id="email-alert"></p>
+          </div>
+
+          <!-- Category (Select) -->
+          <div class="form-group">
+            <label for="contact-category" class="form-label">
+              <span>Category</span>
+              <span class="input-hint">Group tag</span>
+            </label>
+            <select id="contact-category" name="category" class="form-control">
+              <option value="Family">Family</option>
+              <option value="Friend">Friend</option>
+              <option value="Work" selected>Work</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!--company name -->
+           <div class="form-group">
+            <label for="contact-company" class="form-label">
+              <span>Company Name</span>
+            </label>
+            <input type="text" id="contact-company" name="company" class="form-control"
+              placeholder="e.g. Google" autocomplete="company">
+            <p class="d-none" id="company-alert"></p>
+          </div>
+
+
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="form-actions">
+          <a href="../index.html" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Cancel</span>
+          </a>
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>Save Contact</span>
+          </button>
+        </div>
+
+      </form>
+
+    </section>
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2026 My Contact Book. All rights reserved. A clean, simple Digital Contact Management System.</p>
+  </footer>
+
+<script src="../js/add-contact.js"></script>
+
+</body>
+
+</html>
