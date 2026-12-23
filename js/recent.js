@@ -76,8 +76,6 @@ renderCard(contactsDetail)
 
 let favoriteContact = JSON.parse(localStorage.getItem('FavoriteContacts')) || [];
 
-// console.log(favoriteContact);
-
 
 contactSection.addEventListener('click', (e) => {
 

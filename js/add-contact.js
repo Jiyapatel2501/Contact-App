@@ -102,10 +102,7 @@ const formSubmit = (e) => {
   let email = $("contact-email").value;
   let category = $("contact-category").value;
   let company = $("contact-company").value;
-  // let favorite = $("contact-favorite").checked;
-
-  // console.log(favorite);
-  
+ 
   let errMessage = validation(name, contact, email, company);
 
   if(errMessage==0){
@@ -123,7 +120,6 @@ const formSubmit = (e) => {
   }
 
   contactData.push(contactObj)
-  // console.log(contactData);
   localStorage.setItem("Contacts",JSON.stringify(contactData));
   formControl.submit()
 

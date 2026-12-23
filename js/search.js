@@ -1,6 +1,9 @@
+const $ = (id) => {
+  return document.getElementById(id);
+};
 let contactsDetail=JSON.parse(localStorage.getItem('Contacts'))||[]
 let contactSection = document.querySelector('.contacts-grid');
-
+$('search-length').textContent=`${contactsDetail.length} Indexed`
 let renderContact = (contactObj)=> {
 
   let str = '';
@@ -75,9 +78,6 @@ let renderContact = (contactObj)=> {
 
  renderContact(contactsDetail);
 
-const $ = (id) => {
-  return document.getElementById(id);
-};
 
 let searchInput = $('search-query');
 
@@ -88,6 +88,7 @@ searchInput.addEventListener('input',(e)=>{
       return contact.name.toLowerCase().includes(keyword.trim().toLowerCase());
     })
      
+    $('search-length').textContent=`${searchContact.length} Indexed`
   renderContact(searchContact);
     
 })

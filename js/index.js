@@ -1,7 +1,6 @@
 let contactsDetail = JSON.parse(localStorage.getItem('Contacts')) || []
 let contactSection = document.querySelector('.contacts-grid');
 document.getElementById('contact-len').textContent =`${contactsDetail.length} CONTACTS`
-// console.log(contactsDetail.length);
 
 let renderCard = (contacts) => {
 
@@ -76,8 +75,6 @@ renderCard(contactsDetail)
 
 let contactParent = document.querySelector('.contacts-grid');
 let favoriteContact = JSON.parse(localStorage.getItem('FavoriteContacts')) || [];
-
-// console.log(favoriteContact);
 
 
 contactParent.addEventListener('click', (e) => {
